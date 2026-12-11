@@ -45,12 +45,20 @@ export default function Services() {
         <button className="btn">Add service</button>
       </form>
 
-      {!services ? <p className="muted">Loading…</p> : services.length === 0 ? (
-        <p className="muted">No services yet. Add your first one above.</p>
+      {/* Spinner while the list is loading (services is null until the first response) */}
+      {!services ? (
+        <div className="loading"><span className="spinner" /> Loading services…</div>
+      ) : services.length === 0 ? (
+        // Empty state: the arrow points up at the add form above
+        <div className="empty-state">
+          <div className="empty-arrow">↑</div>
+          <h3>No services yet</h3>
+          <p className="muted">Add your first service with the form above to start tracking it.</p>
+        </div>
       ) : (
         <div className="grid cards">
           {services.map((s) => (
-            <Link key={s._id} to={`/services/${s._id}`} className="card service-card">
+            <Link key={s._id} to={`/services/${s._id}`} className={`card service-card status-${s.status}`}>
               <h3>{s.name}</h3>
               <p className="muted">{s.environment}</p>
               <StatusBadge value={s.status} />

@@ -18,11 +18,23 @@ export default function AuthPage({ mode }) {
   async function submit(e) {
     e.preventDefault()
     setError('')
+
+    // Check the inputs locally before calling the API.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      setError('Please enter a valid email address.')
+      return
+    }
+    if (form.password.length < 8) {
+      setError('Password must be at least 8 characters.')
+      return
+    }
+
     setBusy(true)
     try {
       if (isRegister) await register(form.name, form.email, form.password)
       else await login(form.email, form.password)
-      navigate('/')
+      // replace: true swaps the /login entry in history, so Back can't return to the login page
+      navigate('/', { replace: true })
     } catch (err) {
       setError(err.message)
     } finally {
@@ -32,7 +44,8 @@ export default function AuthPage({ mode }) {
 
   return (
     <div className="auth-wrap">
-      <form className="card auth-card" onSubmit={submit}>
+      {/* noValidate: our own messages above handle validation, not the browser's */}
+      <form className="card auth-card" onSubmit={submit} noValidate>
         <h1>{isRegister ? 'Create account' : 'Welcome back'}</h1>
         <p className="muted">Track services, deployments and incidents in one place.</p>
         {error && <div className="error">{error}</div>}
@@ -45,7 +58,7 @@ export default function AuthPage({ mode }) {
           <input name="email" type="email" value={form.email} onChange={update} required />
         </label>
         <label>Password
-          <input name="password" type="password" minLength={6} value={form.password} onChange={update} required />
+          <input name="password" type="password" minLength={8} value={form.password} onChange={update} required />
         </label>
         <button className="btn" disabled={busy}>
           {busy ? 'Please wait…' : isRegister ? 'Register' : 'Log in'}
