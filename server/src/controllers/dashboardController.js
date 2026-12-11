@@ -6,6 +6,7 @@ exports.summary = async (req, res) => {
   const services = await Service.find({ owner: req.user._id });
   const ids = services.map((s) => s._id);
 
+  // INTERVIEW: "Why Promise.all?" -> the three queries are independent, so they run in parallel instead of one after another. Aggregate = group deployments by status in the database.
   const [recentDeployments, openIncidents, deployCounts] = await Promise.all([
     Deployment.find({ service: { $in: ids } }).sort({ deployedAt: -1 }).limit(10).populate('service', 'name environment'),
     Incident.find({ service: { $in: ids }, status: 'open' }).sort({ createdAt: -1 }).populate('service', 'name'),

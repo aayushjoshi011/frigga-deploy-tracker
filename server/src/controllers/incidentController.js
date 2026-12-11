@@ -25,6 +25,7 @@ exports.resolve = async (req, res) => {
   if (incident.status === 'resolved') {
     return res.status(400).json({ message: 'Incident already resolved' });
   }
+  // INTERVIEW: possible change -> allow re-opening an incident, or record who resolved it (resolvedBy: req.user._id).
   incident.status = 'resolved';
   incident.resolvedAt = new Date();
   await incident.save();

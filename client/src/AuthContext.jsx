@@ -3,6 +3,7 @@ import { api, clearToken, getToken, setToken } from './api'
 
 const AuthContext = createContext(null)
 
+// INTERVIEW: "What is Context for?" -> shares user/login/logout with every component without passing props down.
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(!!getToken())

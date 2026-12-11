@@ -10,6 +10,7 @@ export default function Services() {
   const [form, setForm] = useState(empty)
   const [error, setError] = useState('')
 
+  // INTERVIEW: likely change -> add a search box or a filter dropdown (filter the services array in the browser, or send ?environment= to the API).
   const load = () => api('/services').then(setServices).catch((e) => setError(e.message))
   useEffect(() => { load() }, [])
 

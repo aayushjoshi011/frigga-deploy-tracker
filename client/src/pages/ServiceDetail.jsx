@@ -14,6 +14,7 @@ export default function ServiceDetail() {
   const [inc, setInc] = useState({ title: '', description: '', severity: 'medium' })
 
   // Bumping `tick` makes the effect below fetch everything again.
+  // INTERVIEW: "Why useEffect with [id, tick]?" -> re-fetch when the route id changes or after an action. They may ask for loading spinners, optimistic updates, or a confirm before resolving an incident.
   const [tick, setTick] = useState(0)
   const load = () => setTick((t) => t + 1)
 

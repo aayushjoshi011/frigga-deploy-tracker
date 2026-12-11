@@ -7,6 +7,7 @@ import ServiceDetail from './pages/ServiceDetail'
 import Services from './pages/Services'
 
 // Pages inside this wrapper need a logged-in user, otherwise go to /login.
+// INTERVIEW: "How do protected routes work?" -> redirect to /login when there is no user. They may ask for an admin-only route or to remember the page the user wanted.
 function Protected({ children }) {
   const { user, loading } = useAuth()
   if (loading) return <p className="muted center">Loading…</p>
