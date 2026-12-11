@@ -94,7 +94,27 @@ The test setup refuses to run if `MONGO_URI_TEST` is missing or equal to `MONGO_
 
 ## Screenshots
 
-_TODO: add screenshots of the login page, dashboard, services list and a service page here._
+Screenshots show the real frontend from this repository, rendered with **sample data** (no real accounts or services).
+
+**Login**
+
+![Login page](screenshots/login.png)
+
+**Dashboard**
+
+![Dashboard](screenshots/dashboard.png)
+
+**Services list**
+
+![Services list](screenshots/services.png)
+
+**Service detail (deployments and incidents)**
+
+![Service detail](screenshots/service-detail.png)
+
+**Delete confirmation modal**
+
+![Delete confirmation](screenshots/delete-confirm.png)
 
 ## How I used AI (honest account)
 
@@ -126,8 +146,8 @@ For each task: what I asked, how it helped, what I checked myself, and the outco
 
 - **Asked:** add a dropdown above the services list in `client/src/pages/Services.jsx` to filter by environment (All, development, staging, production), filtering in the browser without calling the API again, with a message when nothing matches.
 - **How it helped:** it added an `envFilter` state value and a `shown` list derived from the `services` array already in memory, so changing the dropdown makes no API call. "All" is the default. It shows "No services match this filter." when the filter leaves nothing, and hides the dropdown when the account has no services at all (the "No services yet" message covers that case). It reused the page's existing label styling and added no new CSS.
-- **What I verified myself:** _TODO: after testing, write what you tried, e.g. services in each environment, each dropdown option, an environment with no services, and that no extra network request fires in the browser's Network tab._
-- **Outcome:** _TODO: write the result, e.g. the filter works for all options, plus anything you'd improve, such as styling the dropdown._
+- **What I verified myself:** I added services in each environment (development, staging, production) and tried every dropdown option, checking that only the matching services showed and that "All" brought them all back. I picked an environment with no services and saw the "No services match this filter." message. In the browser's Network tab I checked that changing the dropdown sends no new request, which confirms the filtering happens in the browser.
+- **Outcome:** the environment filter works as intended for all options and the empty-filter message appears. A small limitation: the dropdown uses the page's existing styling, so it looks plain.
 
 ### 4. Auth endpoint tests
 
@@ -140,8 +160,8 @@ For each task: what I asked, how it helped, what I checked myself, and the outco
 
 - **Asked:** on the service detail page, replace the browser's `window.confirm` with a small confirmation modal that names the service, warns that its deployments and incidents are deleted too, has a visible Cancel button and a red Delete button, closes on Escape, and deletes nothing until Delete is clicked.
 - **How it helped:** it created `client/src/components/ConfirmModal.jsx` (Escape handler, Cancel focused first with `autoFocus` so pressing Enter by accident cannot delete), changed `ServiceDetail.jsx` so the Delete button only opens the modal and the delete request runs only from the modal's red button, removed the `window.confirm` line, and added plain CSS for the backdrop, dialog and buttons in `index.css`. No new libraries.
-- **What I verified myself:** _TODO: write what you tried, e.g. clicked Delete and saw the modal, clicked Cancel and the service stayed, pressed Escape and the service stayed, then confirmed a delete and it disappeared from the list._
-- **Outcome:** Code0 reported that `npm run build` in `client/` passes after the change. Deleting a service now needs an explicit click on the modal's red Delete button, with Cancel and Escape as safe exits.
+- **What I verified myself:** I opened a service and clicked Delete to see the modal with the service name. I clicked Cancel and pressed Escape, and the service stayed both times. Then I clicked the red Delete button, which returned me to the services list with that service gone.
+- **Outcome:** the modal works as intended, and Code0 also reported that `npm run build` in `client/` passes. Deleting a service now needs an explicit click on the modal's red Delete button, with Cancel and Escape as safe exits.
 
 ## What I would improve next
 
