@@ -76,6 +76,22 @@ cd client && npm run dev     # app on http://localhost:5173
 
 Open http://localhost:5173, create an account, add a service, log a deployment and open an incident.
 
+## Tests
+
+Backend auth tests use Jest and Supertest against a **separate** test database. Add this to `server/.env` (same cluster, different database name, never your real one):
+
+```
+MONGO_URI_TEST=mongodb+srv://...your cluster.../deploytracker_test?retryWrites=true&w=majority
+```
+
+Then run:
+
+```
+cd server && npm test
+```
+
+The test setup refuses to run if `MONGO_URI_TEST` is missing or equal to `MONGO_URI`.
+
 ## Screenshots
 
 _TODO: add screenshots of the login page, dashboard, services list and a service page here._
@@ -115,7 +131,10 @@ For each task: what I asked, how it helped, what I checked myself, and the outco
 
 ### 4. Auth endpoint tests
 
-_TODO_
+- **Asked:** add Jest and Supertest tests for `POST /api/auth/register` and `POST /api/auth/login` covering success, duplicate email, wrong password and missing fields, using a separate test database through a `MONGO_URI_TEST` variable and never the real one, plus an `npm test` script.
+- **How it helped:** it proposed a plan first, which I approved. It split the Express setup into `server/src/app.js` (importable by tests) and left only startup in `index.js`, installed Jest and Supertest as dev dependencies, and wrote `tests/setup.js` with a safety guard that stops the run if `MONGO_URI_TEST` is missing or equal to the real `MONGO_URI`, and clears only the test database's users before each test. It then wrote 9 tests in `tests/auth.test.js`. It also corrected itself on a detail: the setup file had to be registered as `setupFilesAfterEnv`, not `setupFiles`, because it uses Jest's `beforeAll`/`afterAll` hooks.
+- **What I verified myself:** my first `npm test` stopped at the safety guard because I had not added `MONGO_URI_TEST` to `server/.env`, which showed the guard works. After adding a separate `deploytracker_test` database URI, `npm test` ran all 9 tests and all passed.
+- **Outcome:** 9 of 9 tests pass (register: success, duplicate email, three missing-field cases; login: success, wrong password, two missing-field cases). Known gap: the server's password rule is still 6 characters while the frontend requires 8.
 
 ### 5. Delete confirmation
 
