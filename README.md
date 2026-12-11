@@ -136,9 +136,12 @@ For each task: what I asked, how it helped, what I checked myself, and the outco
 - **What I verified myself:** my first `npm test` stopped at the safety guard because I had not added `MONGO_URI_TEST` to `server/.env`, which showed the guard works. After adding a separate `deploytracker_test` database URI, `npm test` ran all 9 tests and all passed.
 - **Outcome:** 9 of 9 tests pass (register: success, duplicate email, three missing-field cases; login: success, wrong password, two missing-field cases). Known gap: the server's password rule is still 6 characters while the frontend requires 8.
 
-### 5. Delete confirmation
+### 5. Delete confirmation modal
 
-_TODO_
+- **Asked:** on the service detail page, replace the browser's `window.confirm` with a small confirmation modal that names the service, warns that its deployments and incidents are deleted too, has a visible Cancel button and a red Delete button, closes on Escape, and deletes nothing until Delete is clicked.
+- **How it helped:** it created `client/src/components/ConfirmModal.jsx` (Escape handler, Cancel focused first with `autoFocus` so pressing Enter by accident cannot delete), changed `ServiceDetail.jsx` so the Delete button only opens the modal and the delete request runs only from the modal's red button, removed the `window.confirm` line, and added plain CSS for the backdrop, dialog and buttons in `index.css`. No new libraries.
+- **What I verified myself:** _TODO: write what you tried, e.g. clicked Delete and saw the modal, clicked Cancel and the service stayed, pressed Escape and the service stayed, then confirmed a delete and it disappeared from the list._
+- **Outcome:** Code0 reported that `npm run build` in `client/` passes after the change. Deleting a service now needs an explicit click on the modal's red Delete button, with Cancel and Escape as safe exits.
 
 ## What I would improve next
 

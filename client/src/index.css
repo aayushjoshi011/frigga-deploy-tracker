@@ -104,3 +104,9 @@ input:focus, select:focus { outline: 2px solid #c5d0fa; border-color: var(--prim
 .empty-state h3 { color: var(--text); font-size: 1.05rem; }
 .empty-arrow { font-size: 2rem; color: var(--primary); animation: bob 1.4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-6px); } }
+
+/* ---- confirmation modal ---- */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(20, 25, 45, .45); display: grid; place-items: center; padding: 1rem; z-index: 100; }
+.modal { width: 100%; max-width: 420px; padding: 1.5rem; }
+.modal-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.25rem; }
+.btn.secondary { background: #fff; color: var(--text); border: 1px solid var(--line); }

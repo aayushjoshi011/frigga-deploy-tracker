@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api'
 import StatusBadge from '../components/StatusBadge'
+import ConfirmModal from '../components/ConfirmModal'
 
 export default function ServiceDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const [service, setService] = useState(null)
+  const [confirmOpen, setConfirmOpen] = useState(false) // is the delete dialog showing?
   const [deployments, setDeployments] = useState([])
   const [incidents, setIncidents] = useState([])
   const [error, setError] = useState('')
@@ -51,8 +53,9 @@ export default function ServiceDetail() {
   const setStatus = (status) => run(() => api(`/services/${id}`, { method: 'PUT', body: { status } }))
   const resolve = (incidentId) => run(() => api(`/incidents/${incidentId}/resolve`, { method: 'PATCH' }))
 
+  // Runs only when the user clicks Delete in the modal.
   async function remove() {
-    if (!window.confirm('Delete this service and all its deployments and incidents?')) return
+    setConfirmOpen(false)
     try {
       await api(`/services/${id}`, { method: 'DELETE' })
       navigate('/services')
@@ -76,7 +79,7 @@ export default function ServiceDetail() {
             <option>degraded</option>
             <option>down</option>
           </select>
-          <button className="btn danger" onClick={remove}>Delete</button>
+          <button className="btn danger" onClick={() => setConfirmOpen(true)}>Delete</button>
         </div>
       </div>
       {error && <div className="error">{error}</div>}
@@ -137,6 +140,16 @@ export default function ServiceDetail() {
           </ul>
         </section>
       </div>
+
+      {confirmOpen && (
+        <ConfirmModal
+          title={`Delete ${service.name}?`}
+          message="Its deployments and incidents will also be deleted. This cannot be undone."
+          confirmLabel="Delete"
+          onConfirm={remove}
+          onCancel={() => setConfirmOpen(false)}
+        />
+      )}
     </>
   )
 }
