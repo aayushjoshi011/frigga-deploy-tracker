@@ -101,7 +101,10 @@ For each task: what I asked, how it helped, what I checked myself, and the outco
 
 ### 2. Loading and empty states on the Services page
 
-_TODO: fill in after running this with Code0 (what I asked, what it did, what I tested, the outcome)._
+- **Asked:** on the Services page (`client/src/pages/Services.jsx`), add a loading spinner while the services load, and a friendly empty-state message with an arrow pointing at the add form when there are no services, without adding any new libraries.
+- **How it helped:** it used the fact that `services` is `null` until the first API response to show a spinner with "Loading services…", and added an empty state with a bobbing "↑" arrow and "No services yet" when the list comes back empty. The spinner and empty-state styling is plain CSS in `index.css` (a rotating bordered circle and a small animation), so no new dependency was added.
+- **What I verified myself:** I ran the app and slowed the network in the browser dev tools (Network tab, Slow 4G), then reopened the Services page and saw the spinning circle with "Loading services…" before the list appeared.
+- **Outcome:** the Services page now shows a clear loading state and a helpful empty state instead of plain text.
 
 ### 3. Filter services by environment
 
