@@ -9,12 +9,17 @@ export default function Services() {
   const [services, setServices] = useState(null)
   const [form, setForm] = useState(empty)
   const [error, setError] = useState('')
+  const [envFilter, setEnvFilter] = useState('all')
 
   // INTERVIEW: likely change -> add a search box or a filter dropdown (filter the services array in the browser, or send ?environment= to the API).
   const load = () => api('/services').then(setServices).catch((e) => setError(e.message))
   useEffect(() => { load() }, [])
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+
+  // Filtering happens in the browser: `services` is already loaded, so changing
+  // the dropdown just re-filters this array. No API call is made.
+  const shown = services && (envFilter === 'all' ? services : services.filter((s) => s.environment === envFilter))
 
   async function add(e) {
     e.preventDefault()
@@ -56,15 +61,30 @@ export default function Services() {
           <p className="muted">Add your first service with the form above to start tracking it.</p>
         </div>
       ) : (
-        <div className="grid cards">
-          {services.map((s) => (
-            <Link key={s._id} to={`/services/${s._id}`} className={`card service-card status-${s.status}`}>
-              <h3>{s.name}</h3>
-              <p className="muted">{s.environment}</p>
-              <StatusBadge value={s.status} />
-            </Link>
-          ))}
-        </div>
+        <>
+          <label className="filter-row">Environment
+            <select value={envFilter} onChange={(e) => setEnvFilter(e.target.value)}>
+              <option value="all">All</option>
+              <option value="development">development</option>
+              <option value="staging">staging</option>
+              <option value="production">production</option>
+            </select>
+          </label>
+
+          {shown.length === 0 ? (
+            <p className="muted">No services match this filter.</p>
+          ) : (
+            <div className="grid cards">
+              {shown.map((s) => (
+                <Link key={s._id} to={`/services/${s._id}`} className={`card service-card status-${s.status}`}>
+                  <h3>{s.name}</h3>
+                  <p className="muted">{s.environment}</p>
+                  <StatusBadge value={s.status} />
+                </Link>
+              ))}
+            </div>
+          )}
+        </>
       )}
     </>
   )

@@ -105,7 +105,10 @@ _TODO: fill in after running this with Code0 (what I asked, what it did, what I 
 
 ### 3. Filter services by environment
 
-_TODO_
+- **Asked:** add a dropdown above the services list in `client/src/pages/Services.jsx` to filter by environment (All, development, staging, production), filtering in the browser without calling the API again, with a message when nothing matches.
+- **How it helped:** it added an `envFilter` state value and a `shown` list derived from the `services` array already in memory, so changing the dropdown makes no API call. "All" is the default. It shows "No services match this filter." when the filter leaves nothing, and hides the dropdown when the account has no services at all (the "No services yet" message covers that case). It reused the page's existing label styling and added no new CSS.
+- **What I verified myself:** _TODO: after testing, write what you tried, e.g. services in each environment, each dropdown option, an environment with no services, and that no extra network request fires in the browser's Network tab._
+- **Outcome:** _TODO: write the result, e.g. the filter works for all options, plus anything you'd improve, such as styling the dropdown._
 
 ### 4. Auth endpoint tests
 
